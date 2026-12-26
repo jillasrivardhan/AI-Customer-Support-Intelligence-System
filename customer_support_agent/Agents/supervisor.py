@@ -8,24 +8,22 @@ from refund_agent import refund_agent
 from general_support import general_agent
 from technical_support import technical_agent
 from billing_agent import billing_agent
+from typing import Optional
+from customer_support_agent.Tools.tools import update_routing_state, update_resolution_state
 
 class Structure(BaseModel):
-    complaint: str = Field(
-        description="The customer's original complaint."
-    )
-    final_response: str = Field(
-        description="The response provided to the customer."
-    )
-    state: str = Field(
-        description="resolved, pending, or escalated."
-    )
-    agent_assigned: str = Field(
-        description="Name of the specialist agent."
-    )
-    category: str = Field(
-        description="Billing, Technical Support, General Inquiry, or Refund & Returns."
-    )
+    complaint: str = Field(description="The customer's original complaint.")
+    final_response: str = Field(description="The response provided to the customer.")
+    state: str = Field(description="resolved, pending, or escalated.")
+    agent_assigned: str = Field(description="Name of the specialist agent.")
+    category: str = Field(description="Billing, Technical Support, General Inquiry, or Refund & Returns.")
 
+class SupportState(BaseModel):
+    complaint: str
+    category: Optional[str] = None
+    agent_assigned: Optional[str] = None
+    final_response: Optional[str] = None
+    status: str = "pending"
 
 supervisor_agent = Agent(
     name="Supervisor Agent",
@@ -49,6 +47,7 @@ supervisor_agent = Agent(
 
     Do not attempt to solve specialist queries yourself.
     """,
+    tools = [update_routing_state],
 
     handoffs=[
         billing_agent,
@@ -59,29 +58,23 @@ supervisor_agent = Agent(
 )
 
 
-# 4. Run the application
+async def main(query: str):
 
-async def run_supervisor_agent(query: str):
+    state = SupportState(
+        complaint=query
+    )
 
     result = await Runner.run(
         supervisor_agent,
-        query
+        state.complaint,
+        context=state
     )
 
-    return result.final_output
+    print("\nFINAL AGENT OUTPUT:")
+    print(result.final_output)
 
-
-async def main():
-
-    query = """
-    I was charged twice for my subscription this month.
-    Can you help me resolve this issue?
-    """
-
-    response = await run_supervisor_agent(query)
-
-    print(response.model_dump_json(indent=4))
-
+    print("\nUPDATED SHARED STATE:")
+    print(state.model_dump_json(indent=4))
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main("I was charged twice for my subscription and I need a refund."))

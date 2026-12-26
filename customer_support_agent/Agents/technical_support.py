@@ -1,6 +1,7 @@
 
 from agents import Agent
 from supervisor import Structure
+from customer_support_agent.Tools.tools import update_resolution_state
 
 technical_agent = Agent(
     name="Technical Support Agent",
@@ -14,5 +15,6 @@ technical_agent = Agent(
     Return a structured response.
     Set the category to Technical Support.
     """,
-    output_type=Structure
+    output_type=Structure,
+    tools = [update_resolution_state]
 )
