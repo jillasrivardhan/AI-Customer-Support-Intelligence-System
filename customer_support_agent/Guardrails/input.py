@@ -11,15 +11,10 @@ from agents import (
     TResponseInputItem,
 )
 from agents.decorators import input_guardrail
+from config import SupervisorInputGuardrail
 
 
 ## supervisor input guardrail
-
-class SupervisorInputGuardrail(BaseModel):
-   is_input_valid: bool = Field(
-        description="Indicates whether the input is valid or not.")
-   reason: str = Field(
-        description="If the input is invalid, provide a reason explaining why it is invalid.")
 
 supervisor_guardrail_agent = Agent(
     name="Supervisor Guardrail",
