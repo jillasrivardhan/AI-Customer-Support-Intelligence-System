@@ -9,7 +9,8 @@ from general_support import general_agent
 from technical_support import technical_agent
 from billing_agent import billing_agent
 from typing import Optional
-from customer_support_agent.Tools.tools import update_routing_state, update_resolution_state
+from customer_support_agent.Tools.tools import update_routing_state
+from customer_support_agent.Guardrails.input import supervisor_input_guardrail
 
 class Structure(BaseModel):
     complaint: str = Field(description="The customer's original complaint.")
@@ -48,6 +49,8 @@ supervisor_agent = Agent(
     Do not attempt to solve specialist queries yourself.
     """,
     tools = [update_routing_state],
+    input_guardrails=[supervisor_input_guardrail],
+    output_type=Structure,
 
     handoffs=[
         billing_agent,

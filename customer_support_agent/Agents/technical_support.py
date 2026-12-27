@@ -2,6 +2,7 @@
 from agents import Agent
 from supervisor import Structure
 from customer_support_agent.Tools.tools import update_resolution_state
+from customer_support_agent.Guardrails.input import technical_input_guardrail
 
 technical_agent = Agent(
     name="Technical Support Agent",
@@ -16,5 +17,6 @@ technical_agent = Agent(
     Set the category to Technical Support.
     """,
     output_type=Structure,
-    tools = [update_resolution_state]
+    tools = [update_resolution_state],
+    input_guardrails=[technical_input_guardrail]
 )
