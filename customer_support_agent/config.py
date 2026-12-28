@@ -4,8 +4,21 @@ from openai import OpenAI
 
 client = OpenAI()
 
-conversation_id = client.conversations.create().id
+conversation_store: dict[str, str] = {}
 
+def save_conversation(user_id: str, conversation_id: str) -> None:
+    conversation_store[user_id] = conversation_id
+
+def create_customer_conversation(user_id: str):
+
+    conversation = client.conversations.create()
+
+    save_conversation(
+        user_id=user_id,
+        conversation_id=conversation.id
+    )
+
+    return conversation.id
 
 #### output structure for all agents to return
 

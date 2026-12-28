@@ -10,7 +10,7 @@ from Bill_Agent import billing_agent
 
 from customer_support_agent.Tools.tools import update_routing_state
 from customer_support_agent.Guardrails.input import supervisor_input_guardrail
-from config import Supervisor_agent,Structure,SupportState,conversation_id
+from config import Supervisor_agent,Structure,SupportState,create_customer_conversation
 
 
 
@@ -32,11 +32,12 @@ supervisor_agent = Agent(
 )
 
 
-async def main(query: str):
+async def main(query: str, user_id: str):
 
     state = SupportState(
         complaint=query
     )
+    conversation_id = create_customer_conversation(user_id=user_id)
 
     result = await Runner.run(
         supervisor_agent,
@@ -52,4 +53,4 @@ async def main(query: str):
     print(state.model_dump_json(indent=4))
 
 if __name__ == "__main__":
-    asyncio.run(main("I was charged twice for my subscription and I need a refund."))
+    asyncio.run(main("I was charged twice for my subscription and I need a refund.", "customer_001"))
