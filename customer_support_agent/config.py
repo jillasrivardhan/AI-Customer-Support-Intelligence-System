@@ -1,9 +1,17 @@
+### CONVERSATION ID FOR ALL AGENTS TO USE
+
+from openai import OpenAI
+
+client = OpenAI()
+
+conversation_id = client.conversations.create().id
+
 
 #### output structure for all agents to return
 
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field 
 
 ### LLM Output Schema
 

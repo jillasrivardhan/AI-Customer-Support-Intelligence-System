@@ -1,2 +1,5 @@
+openai
 openai-agents
+python-dotenv
 ddgs
+pydantic
