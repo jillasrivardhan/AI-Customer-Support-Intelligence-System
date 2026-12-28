@@ -29,7 +29,13 @@ class SupervisorInputGuardrail(BaseModel):
    is_input_valid: bool = Field(description="Indicates whether the input is valid or not.")
    reason: str = Field(description="If the input is invalid, provide a reason explaining why it is invalid.")
 
+class OutputGuardrail(BaseModel):
+    is_output_valid: bool = Field(description="Indicates whether the output is valid or not.")
+    reason: str = Field(description="If the output is invalid, provide a reason explaining why it is invalid.")
+
+# -----------------------------------------------------------------------
 ##### Instructions for all agents to follow
+# -----------------------------------------------------------------------
 
 Billing_agent = """ You are a Billing Support Specialist.
 
