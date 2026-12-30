@@ -8,6 +8,9 @@ from customer_support_agent.Guardrails.input import refund_input_guardrail
 from config import Refund_agent
 from customer_support_agent.Guardrails.output import refund_output_guardrail
 
+
+print("Refund & Returns Agent is being initialized...")
+
 refund_agent = Agent(
     name="Refund & Returns Agent",
     handoff_description="Handles refund requests, returns and replacement inquiries.",

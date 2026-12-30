@@ -6,6 +6,8 @@ from customer_support_agent.Guardrails.input import billing_input_guardrail
 from config import Billing_agent
 from customer_support_agent.Guardrails.output import billing_output_guardrail
 
+print("Billing Agent is being initialized...")
+
 billing_agent = Agent(
     name="Billing Agent",
     handoff_description="Handles duplicate charges, payments, invoices and billing issues.",

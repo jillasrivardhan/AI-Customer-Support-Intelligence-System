@@ -57,5 +57,8 @@ async def main(query: str, user_id: str):
     print("\nUPDATED SHARED STATE:")
     print(state.model_dump_json(indent=4))
 
+    print("\n COVERSATION IS TRANSFERRED TO AGENT: ", result.final_output.agent_name)
+
+
 if __name__ == "__main__":
     asyncio.run(main("I was charged twice for my subscription and I need a refund.", "customer_001"))

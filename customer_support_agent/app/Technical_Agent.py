@@ -6,6 +6,8 @@ from customer_support_agent.Guardrails.input import technical_input_guardrail
 from config import Technical_agent
 from customer_support_agent.Guardrails.output import technical_output_guardrail
 
+print("Technical Support Agent is being initialized...")
+
 technical_agent = Agent(
     name="Technical Support Agent",
     handoff_description="Handles technical problems, troubleshooting and product malfunctions.",
