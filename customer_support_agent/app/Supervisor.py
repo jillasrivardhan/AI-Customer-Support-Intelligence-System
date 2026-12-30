@@ -11,6 +11,7 @@ from Bill_Agent import billing_agent
 from customer_support_agent.Tools.tools import update_routing_state
 from customer_support_agent.Guardrails.input import supervisor_input_guardrail
 from config import Supervisor_agent,Structure,SupportState,create_customer_conversation
+from openai.types.responses import ResponseTextDeltaEvent
 
 
 
@@ -39,12 +40,16 @@ async def main(query: str, user_id: str):
     )
     conversation_id = create_customer_conversation(user_id=user_id)
 
-    result = await Runner.run(
+    result = Runner.run_streamed(
         supervisor_agent,
         state.complaint,
         context=state,
         conversation_id=conversation_id
     )
+    async for event in result.stream_events():
+        if event.type == "raw_response_event" and isinstance(event.data, ResponseTextDeltaEvent):
+            print(event.data.delta, end="", flush=True)
+
 
     print("\nFINAL AGENT OUTPUT:")
     print(result.final_output)
